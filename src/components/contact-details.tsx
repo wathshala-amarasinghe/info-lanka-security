@@ -1,10 +1,10 @@
-import { Mail, Phone } from "lucide-react";
-import { contactEmail, officePhone, secondaryPhone } from "@/lib/site-config";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { contactEmail, officeAddress, officePhone, secondaryPhone } from "@/lib/site-config";
 
-export function ContactDetails() {
+export function ContactDetails({ showAddress = false }: { showAddress?: boolean }) {
   const items = [
-    { label: "Office phone", value: officePhone, type: "tel" },
-    { label: "Mobile phone", value: secondaryPhone, type: "tel" },
+    { label: "Primary phone", value: officePhone, type: "tel" },
+    { label: "Alternative phone", value: secondaryPhone, type: "tel" },
     { label: "Email", value: contactEmail, type: "mailto" },
   ] as const;
 
@@ -24,6 +24,7 @@ export function ContactDetails() {
           </li>
         );
       })}
+      {showAddress && <li><MapPin aria-hidden="true" /><div><span className="contact-detail-label">Office address</span>{officeAddress}</div></li>}
     </ul>
   );
 }

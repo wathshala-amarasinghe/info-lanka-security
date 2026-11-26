@@ -1,7 +1,9 @@
 import Image from "next/image";
-import { ArrowRight, Layers3, MessageCircleMore, Shield, UserRound } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Eye, Shield, ShieldCheck, Target } from "lucide-react";
+import { company, companyPurpose } from "@/content/company";
 import { clients, companyName, gallery, services, testimonials } from "@/content/home";
-import { Carousel, Finder, WhatsApp } from "@/components/home-interactions";
+import { Carousel, Finder, QuotationSelectionProvider, WhatsApp } from "@/components/home-interactions";
 import { ServiceCard } from "@/components/service-card";
 import { SiteFrame } from "@/components/site-frame";
 import { LocationMap } from "@/components/location-map";
@@ -12,6 +14,12 @@ import { pageMetadata, siteDescription } from "@/lib/site-metadata";
 
 export const metadata = { ...pageMetadata("/", siteDescription), title: { absolute: companyName } };
 
+const purposeCards = [
+  { title: "Vision", icon: Eye, description: companyPurpose.vision },
+  { title: "Mission", icon: ShieldCheck, description: companyPurpose.mission },
+  { title: "Goal", icon: Target, description: companyPurpose.goal },
+];
+
 function SectionTitle({ label, title }: { label: string; title: string }) {
   return <div className="section-title"><p className="eyebrow">{label}</p><h2>{title}</h2></div>;
 }
@@ -19,13 +27,14 @@ function SectionTitle({ label, title }: { label: string; title: string }) {
 export default function Home() {
   return (
     <SiteFrame active="home" quotationHref="#quotation">
+      <QuotationSelectionProvider>
         <section className="hero" aria-labelledby="hero-title">
           <Image className="hero-image" src="/images/home/hero.webp" alt="" fill sizes="100vw" preload />
           <div className="hero-shade" />
           <div className="shell hero-inner">
             <div className="hero-symbol"><Shield aria-hidden="true" /><span>Security &amp; investigation</span></div>
-            <h1 id="hero-title">Your safety.<br /><span>Our priority.</span></h1>
-            <p>Security solutions for your people,<br className="hero-break" /> property and business.</p>
+            <h1 id="hero-title">{company.motto[0]}<br /><span>{company.motto[1]}</span></h1>
+            <p>Guarding, investigation and security consultancy<br className="hero-break" /> based in Veyangoda, Sri Lanka.</p>
             <div className="hero-actions">
               <a className="button" href="#quotation">Get a Quotation <ArrowRight aria-hidden="true" /></a>
               <a className="button button-outline" href="#services">Explore Services <ArrowRight /></a>
@@ -43,14 +52,30 @@ export default function Home() {
           <div className="shell about-inner">
             <figure className="about-image"><Image src="/images/home/team.webp" alt="A uniformed security team during an outdoor briefing" fill sizes="(max-width: 720px) 95vw, 48vw" /></figure>
             <div className="about-copy">
-              <SectionTitle label="About Info Lanka" title="Security starts with knowing your site." />
-              <p>Info Lanka Security &amp; Investigation (Pvt) Ltd. provides guarding, investigation and security consultancy for businesses and private clients. We start by discussing who uses your premises, when they need access and what risks your team needs to manage.</p>
-              <ul className="principles">
-                <li><Layers3 aria-hidden="true" /><div><h3>Site assessment</h3><p>Identify access points, operating hours and areas that need closer attention.</p></div></li>
-                <li><UserRound aria-hidden="true" /><div><h3>Defined responsibilities</h3><p>Agree on visitor checks, patrol priorities and who handles each task.</p></div></li>
-                <li><MessageCircleMore aria-hidden="true" /><div><h3>Clear incident reporting</h3><p>Set expectations for recording incidents and notifying the right people.</p></div></li>
-              </ul>
-              <a className="learn about-link" href="#quotation">Request a Security Consultation <ArrowRight aria-hidden="true" /></a>
+              <SectionTitle label="About Info Lanka" title="On-site guarding and safety services" />
+              <p>{company.name} is a full-service security and safety provider based in {company.locality}. Our approach to on-site guarding and consulting draws on the field experience of company owner {company.owner}.</p>
+              <dl className="company-facts">
+                <div><dt>Established</dt><dd><time dateTime={company.established.date}>{company.established.display}</time></dd></div>
+                <div><dt>Company owner</dt><dd>{company.owner}</dd></div>
+              </dl>
+              <h3 className="team-training-title">Personnel training</h3>
+              <p>Our security personnel are trained in health and safety, fire safety, emergency procedures, patrolling, conflict management, communication and customer care.</p>
+              <div className="about-actions">
+                <Link className="learn" href="/services#capabilities">See our full range of services <ArrowRight aria-hidden="true" /></Link>
+                <a className="learn" href="#quotation">Request a Security Consultation <ArrowRight aria-hidden="true" /></a>
+              </div>
+            </div>
+          </div>
+          <div className="shell company-purpose">
+            <h2>Our vision, mission and goal</h2>
+            <div className="company-purpose-grid">
+              {purposeCards.map(({ title, icon: Icon, description }) => (
+                <article className="company-purpose-card" key={title}>
+                  <Icon aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -118,6 +143,7 @@ export default function Home() {
           </div>
           <WhatsApp number={whatsappPhone || undefined} />
         </section>
+      </QuotationSelectionProvider>
     </SiteFrame>
   );
 }

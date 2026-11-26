@@ -51,7 +51,7 @@
       background-color var(--motion-quick) ease, border-color var(--motion-quick) ease;
   }
 
-  :is(.service-card, .gallery-card, .quote-card, .benefit-grid li, .environment-grid li) {
+  :is(.service-card, .gallery-card, .quote-card, .benefit-grid li, .environment-grid li, .company-purpose-card) {
     transition: translate var(--motion-card) var(--motion-ease),
       box-shadow var(--motion-card) var(--motion-ease), border-color var(--motion-quick) ease;
   }
@@ -85,7 +85,7 @@
   .benefit-grid li:hover { border-color: #9fc9df; }
 
   @media (prefers-reduced-motion: no-preference) {
-    :is(.service-card, .gallery-card, .quote-card, .benefit-grid li, .environment-grid li):hover {
+    :is(.service-card, .gallery-card, .quote-card, .benefit-grid li, .environment-grid li, .company-purpose-card):hover {
       translate: 0 -3px;
       box-shadow: 0 7px 16px #112b4a20;
     }

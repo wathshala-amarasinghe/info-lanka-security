@@ -1,5 +1,6 @@
 import { isIP } from "node:net";
 import { z } from "zod";
+import { company } from "../content/company.ts";
 import { normalizePhone } from "./phone.ts";
 
 export function publicSiteUrl(value = process.env.NEXT_PUBLIC_SITE_URL) {
@@ -31,9 +32,10 @@ function confirmedEmail(value?: string) {
 export const privacyEmail = confirmedEmail(process.env.NEXT_PUBLIC_PRIVACY_EMAIL);
 const retention = process.env.PRIVACY_RETENTION_DAYS?.trim();
 export const retentionDays = retention && /^\d{1,5}$/.test(retention) && Number(retention) > 0 ? Number(retention) : undefined;
-export const contactEmail = confirmedEmail(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
-export const officePhone = normalizePhone(process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "");
-export const secondaryPhone = normalizePhone(process.env.NEXT_PUBLIC_CONTACT_PHONE_SECONDARY?.trim() ?? "");
+export const contactEmail = confirmedEmail(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? company.email;
+export const officePhone = normalizePhone(process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "") ?? normalizePhone(company.phones[0]);
+export const secondaryPhone = normalizePhone(process.env.NEXT_PUBLIC_CONTACT_PHONE_SECONDARY?.trim() ?? "") ?? normalizePhone(company.phones[1]);
+export const officeAddress = process.env.NEXT_PUBLIC_OFFICE_ADDRESS?.trim() || company.address;
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim();
 export const whatsappPhone = whatsappNumber && normalizePhone(whatsappNumber.startsWith("+") ? whatsappNumber : `+${whatsappNumber}`);
 

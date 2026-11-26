@@ -1,6 +1,6 @@
 # Info Lanka Security & Investigation
 
-This Next.js website includes the homepage, services directory, six service pages, privacy information, a branded 404 page and a quotation endpoint. The contact section displays Colombo on OpenStreetMap. It marks a specific office only when both coordinates are supplied.
+This Next.js website includes the homepage, services directory, six service pages, privacy information, a branded 404 page and a quotation endpoint. The contact section displays the Veyangoda area on OpenStreetMap. It marks the office when both office coordinates are supplied.
 
 ## Local development
 
@@ -33,7 +33,7 @@ Use [.env.example](.env.example) as the variable list. Set deploy values in Netl
 | `NEXT_PUBLIC_SITE_URL` | Approved HTTPS origin, with the final hostname and no path. Available to the build and runtime. |
 | `SEARCH_INDEXING_ENABLED` | Set to `true` in Production Builds after approving the public pages. Enables canonical URLs, share metadata and sitemap entries. |
 | `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_CONTACT_PHONE_SECONDARY`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_WHATSAPP_NUMBER` | Approved public contact channels. Use `+94…` or `0…` for Sri Lankan phone numbers, and the international number for WhatsApp. |
-| `NEXT_PUBLIC_OFFICE_ADDRESS`, `NEXT_PUBLIC_OFFICE_LATITUDE`, `NEXT_PUBLIC_OFFICE_LONGITUDE` | Approved office address and coordinates. Without coordinates the map shows Colombo’s general area. |
+| `NEXT_PUBLIC_OFFICE_ADDRESS`, `NEXT_PUBLIC_OFFICE_LATITUDE`, `NEXT_PUBLIC_OFFICE_LONGITUDE` | Office address override and verified office coordinates. Without coordinates the map shows the Veyangoda area. |
 | `NEXT_PUBLIC_PRIVACY_EMAIL`, `PRIVACY_RETENTION_DAYS` | Approved privacy requests inbox and enquiry retention period in days. The retention period needs to match the company’s handling of mailed enquiries. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Managed Turnstile widget site key and secret. Allow the approved canonical hostname in Cloudflare. The secret is server-side only. |
 | `RESEND_API_KEY`, `ENQUIRY_FROM_EMAIL`, `ENQUIRY_TO_EMAIL` | Server-side email credentials and routing. Verify the sender domain in Resend. The visitor’s optional address is Reply-To. Use a sending-only API key scoped to the verified domain. |

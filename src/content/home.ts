@@ -1,5 +1,7 @@
+import { company } from "./company.ts";
+
 export const logo = "/images/brand/info-lanka-security-Logo.jpeg";
-export const companyName = "Info Lanka Security & Investigation (Pvt) Ltd.";
+export const companyName = company.name;
 
 export const navigation = [
   ["Home", "home"], ["Services", "services"], ["About", "about"],

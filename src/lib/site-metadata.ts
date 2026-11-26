@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { companyName, services } from "@/content/home";
 import { publicIndexing, siteUrl } from "./site-config";
 
-export const siteDescription = "Security and investigation services in Sri Lanka. Explore Info Lanka’s services and discuss protection for your people, property and business.";
+export const siteDescription = "Info Lanka provides guarding, investigation, security consultancy and safety training from its office in Veyangoda, Sri Lanka.";
 export const publicPages = ["/", "/services", ...services.map(({ id }) => `/services/${id}`), "/privacy"];
 export const notFoundMetadata: Metadata = {
   title: { absolute: `Page not found | ${companyName}` },

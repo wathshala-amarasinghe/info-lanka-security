@@ -9,6 +9,7 @@ import "./subpages.css";
 import "./motion.css";
 import "./site-sections.css";
 import "./home-feature.css";
+import "./company-profile.css";
 
 const geistSans = Geist({
   variable: "--font-geist",

@@ -55,7 +55,7 @@ export function SiteFrame({ children, active, pageId = "home", quotationHref = "
             <div className="footer-enquiries">
               <h2>Get in touch</h2>
               <p>Tell us about your security requirements.</p>
-              <ContactDetails />
+              <ContactDetails showAddress />
               <Link className="footer-action" href={quotationHref}>{quotationLabel} <ArrowUpRight aria-hidden="true" /></Link>
             </div>
           </div>

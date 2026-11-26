@@ -2,16 +2,20 @@
 
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { navigation, navigationHref, services } from "@/content/home";
 import { enquirySchema, type EnquiryErrors, type EnquiryField } from "@/lib/enquiry";
 import { EnquiryVerification } from "./enquiry-verification";
 
-function fillQuotation(service = "", location = "") {
-  window.dispatchEvent(new CustomEvent("quotation:fill", { detail: { service, location } }));
-  window.location.hash = "quotation";
-  const name = document.querySelector<HTMLInputElement>('#quotation [name="fullName"]');
-  name?.focus({ preventScroll: true });
+type QuotationSelection = { service: string; location: string };
+
+const QuotationSelectionContext = createContext<
+  [QuotationSelection, (selection: QuotationSelection) => void] | null
+>(null);
+
+export function QuotationSelectionProvider({ children }: { children: ReactNode }) {
+  const selection = useState({ service: "", location: "" });
+  return <QuotationSelectionContext.Provider value={selection}>{children}</QuotationSelectionContext.Provider>;
 }
 
 export function MobileNavigation({ quotationHref, quotationLabel, showClients }: { quotationHref: string; quotationLabel: string; showClients: boolean }) {
@@ -68,12 +72,18 @@ export function ServiceNavigation({ active }: { active: boolean }) {
 }
 
 export function Finder() {
+  const selection = useContext(QuotationSelectionContext);
+
   return (
     <form className="finder" aria-label="Find the right protection" onSubmit={(event) => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
-      const location = String(data.get("location"));
-      fillQuotation(String(data.get("service")), location === "other" ? "" : location);
+      const location = String(data.get("location") ?? "");
+      selection?.[1]({ service: String(data.get("service") ?? ""), location: location === "other" ? "" : location });
+      const form = document.getElementById("quotation");
+      if (window.location.hash === "#quotation") form?.scrollIntoView();
+      else window.location.hash = "quotation";
+      form?.querySelector<HTMLInputElement>('[name="fullName"]')?.focus({ preventScroll: true });
     }}>
       <strong className="finder-title">Find the right protection</strong>
       <select name="service" aria-label="Service needed" defaultValue="">
@@ -143,8 +153,9 @@ const subscribeToHydration = () => () => {};
 
 export function ContactForm({ initialService = "", siteKey }: { initialService?: string; siteKey?: string }) {
   const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
-  const [service, setService] = useState(initialService);
-  const [location, setLocation] = useState("");
+  const localSelection = useState({ service: initialService, location: "" });
+  const sharedSelection = useContext(QuotationSelectionContext);
+  const [{ service, location }, setSelection] = sharedSelection ?? localSelection;
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [notice, setNotice] = useState<{ message: string; success: boolean } | null>(null);
   const [pending, setPending] = useState(false);
@@ -153,17 +164,6 @@ export function ContactForm({ initialService = "", siteKey }: { initialService?:
   const submitting = useRef(false);
   const sentPayload = useRef<{ payload: string; id: string } | null>(null);
   const formId = initialService ? `quotation-${initialService}` : "quotation";
-
-  useEffect(() => {
-    if (initialService) return;
-    function update(event: Event) {
-      const { service, location } = (event as CustomEvent<{ service: string; location: string }>).detail;
-      setService(service);
-      setLocation(location);
-    }
-    window.addEventListener("quotation:fill", update);
-    return () => window.removeEventListener("quotation:fill", update);
-  }, [initialService]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -204,8 +204,7 @@ export function ContactForm({ initialService = "", siteKey }: { initialService?:
       if (accepted) {
         sentPayload.current = null;
         form.reset();
-        setService(initialService);
-        setLocation("");
+        setSelection({ service: initialService, location: "" });
       }
     } catch {
       setNotice({ message: "We couldn’t confirm submission. Please retry when your connection is stable.", success: false });
@@ -230,8 +229,8 @@ export function ContactForm({ initialService = "", siteKey }: { initialService?:
         <label>Full name <b aria-hidden="true">*</b><input {...attributes("fullName")} placeholder="Enter your full name" autoComplete="name" maxLength={100} required /><FieldError name="fullName" errors={errors} formId={formId} /></label>
         <label>Phone number <b aria-hidden="true">*</b><input {...attributes("phone")} type="tel" placeholder="e.g. 077 123 4567" autoComplete="tel" maxLength={30} required /><FieldError name="phone" errors={errors} formId={formId} /></label>
         <label>Email (optional)<input {...attributes("email")} type="email" placeholder="Enter your email" autoComplete="email" maxLength={254} /><FieldError name="email" errors={errors} formId={formId} /></label>
-        <label>Service needed <b aria-hidden="true">*</b><select {...attributes("service")} value={service} onChange={(event) => setService(event.target.value)} required><option value="">Select a service</option>{services.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}</select><FieldError name="service" errors={errors} formId={formId} /></label>
-        <label className="wide-field">Site location <b aria-hidden="true">*</b><input {...attributes("location")} value={location} onChange={(event) => setLocation(event.target.value)} placeholder="Enter site location (e.g. city / area)" maxLength={160} required /><FieldError name="location" errors={errors} formId={formId} /></label>
+        <label>Service needed <b aria-hidden="true">*</b><select {...attributes("service")} value={service} onChange={(event) => setSelection({ service: event.target.value, location })} required><option value="">Select a service</option>{services.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}</select><FieldError name="service" errors={errors} formId={formId} /></label>
+        <label className="wide-field">Site location <b aria-hidden="true">*</b><input {...attributes("location")} value={location} onChange={(event) => setSelection({ service, location: event.target.value })} placeholder="Enter site location (e.g. city / area)" maxLength={160} required /><FieldError name="location" errors={errors} formId={formId} /></label>
         <label className="wide-field">
           <span className="field-caption">Your requirements <b aria-hidden="true">*</b></span>
           <textarea {...attributes("message")} placeholder="Briefly describe your security requirements" rows={3} maxLength={2000} required />
