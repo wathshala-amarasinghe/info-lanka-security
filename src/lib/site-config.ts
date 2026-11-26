@@ -22,7 +22,7 @@ export const siteUrl = publicSiteUrl();
 export const publicIndexing = productionContext && Boolean(siteUrl) && process.env.SEARCH_INDEXING_ENABLED === "true";
 export const showDemoContent = process.env.NODE_ENV === "development";
 
-export function confirmedEmail(value?: string) {
+function confirmedEmail(value?: string) {
   const email = z.email().max(254).safeParse(value?.trim());
   return email.success && !/@(?:example\.(?:com|net|org)|[^@]+\.(?:test|example|invalid))$/i.test(email.data)
     ? email.data : undefined;

@@ -12,7 +12,9 @@ npm ci
 npm run dev
 ```
 
-Open [the local website](http://localhost:3000). Development shows illustrative partner logos, feedback and contact examples. Production builds omit those examples and the Clients navigation link. The enquiry form is disabled by default. Run `npm run lint`, `npm test`, and `npm run build` before release. The test suite uses local mocks for verification and email.
+Development shows sample partner logos and testimonials. Production builds omit them and the Clients navigation link. The quotation form remains visible, with submission enabled when the live enquiry settings are configured. Run `npm run lint`, `npm test`, and `npm run build` before release. The test suite uses local mocks for verification and email. [Open the local website](http://localhost:3000)
+
+The hero, gallery, and service imagery is generated illustration depicting fictional people and locations. The company logo and browser icons use the supplied brand artwork.
 
 ## Netlify and Cloudflare
 

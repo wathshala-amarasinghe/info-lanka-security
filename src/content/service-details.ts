@@ -15,7 +15,7 @@ type ServiceDetails = {
   supportingImage?: string;
 };
 
-export const serviceDetails = {
+const serviceDetails = {
   "static-guarding": {
     headline: "A reassuring presence.",
     overviewTitle: "Protection starts at your entrance.",

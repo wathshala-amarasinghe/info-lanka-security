@@ -141,7 +141,7 @@ function FieldError({ name, errors, formId }: { name: EnquiryField; errors: Enqu
 
 const subscribeToHydration = () => () => {};
 
-export function ContactForm({ initialService = "", heading = "Request a quotation", siteKey }: { initialService?: string; heading?: string; siteKey?: string }) {
+export function ContactForm({ initialService = "", siteKey }: { initialService?: string; siteKey?: string }) {
   const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [service, setService] = useState(initialService);
   const [location, setLocation] = useState("");
@@ -224,7 +224,7 @@ export function ContactForm({ initialService = "", heading = "Request a quotatio
 
   return (
     <form className="quotation" id={formId} aria-labelledby={`${formId}-title`} method="post" action="/api/enquiries" onSubmit={submit} noValidate>
-      <h2 id={`${formId}-title`}>{heading}</h2>
+      <h2 id={`${formId}-title`}>Request a quotation</h2>
       <noscript><p>Enable JavaScript to send an enquiry online, or <Link href="/#contact">see our contact section</Link>.</p></noscript>
       <fieldset className="form-fields" disabled={!hydrated || pending}>
         <label>Full name <b aria-hidden="true">*</b><input {...attributes("fullName")} placeholder="Enter your full name" autoComplete="name" maxLength={100} required /><FieldError name="fullName" errors={errors} formId={formId} /></label>
