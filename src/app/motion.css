@@ -1,0 +1,106 @@
+:root {
+  --motion-ease: cubic-bezier(.22, .68, .27, 1);
+  --motion-quick: 180ms;
+  --motion-card: 260ms;
+  --motion-entrance: 520ms;
+}
+
+:is(.hero, .sub-hero, .not-found-page) h1::after,
+:is(.section-title, .sub-section-heading, .contact-copy) h2::after {
+  content: "";
+  display: block;
+  width: clamp(30px, 4.2vw, 56px);
+  height: 3px;
+  margin-top: .35em;
+  border-radius: 999px;
+  background: var(--cyan);
+  transform-origin: left center;
+}
+
+.not-found-page h1::after { margin-inline: auto; transform-origin: center; }
+.privacy-topic h2 { position: relative; border-bottom-color: transparent; }
+.privacy-topic h2::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--cyan);
+  transform-origin: left center;
+}
+
+.desktop-nav > a::after,
+.service-nav > summary::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 3px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.desktop-nav :is(.nav-home, :focus-visible)::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .desktop-nav > a::after,
+  .service-nav > summary::after { transition: transform var(--motion-quick) var(--motion-ease); }
+
+  :is(.button, .carousel-button, .menu-button, .whatsapp) {
+    transition: translate var(--motion-quick) var(--motion-ease),
+      box-shadow var(--motion-quick) var(--motion-ease),
+      background-color var(--motion-quick) ease, border-color var(--motion-quick) ease;
+  }
+
+  :is(.service-card, .gallery-card, .quote-card, .benefit-grid li, .environment-grid li) {
+    transition: translate var(--motion-card) var(--motion-ease),
+      box-shadow var(--motion-card) var(--motion-ease), border-color var(--motion-quick) ease;
+  }
+
+  :is(.service-image, .gallery-image, .environment-grid) img {
+    transition: scale 360ms var(--motion-ease);
+  }
+
+  .learn svg, .button svg { transition: translate var(--motion-quick) var(--motion-ease); }
+  .service-card:focus-within { translate: 0 -3px; }
+  .learn:focus-visible svg { translate: 3px 0; }
+
+  [data-motion-entered] > :is(h1, h2)::after,
+  .privacy-topic[data-motion-entered] h2::after {
+    animation: draw-heading-line var(--motion-entrance) var(--motion-ease) both;
+  }
+
+  @keyframes draw-heading-line {
+    from { transform: scaleX(.16); }
+    to { transform: scaleX(1); }
+  }
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .desktop-nav > a:hover::after,
+  .service-nav > summary:hover::after { transform: scaleX(1); }
+
+  .service-card:hover,
+  .service-card:focus-within,
+  .benefit-grid li:hover { border-color: #9fc9df; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.service-card, .gallery-card, .quote-card, .benefit-grid li, .environment-grid li):hover {
+      translate: 0 -3px;
+      box-shadow: 0 7px 16px #112b4a20;
+    }
+
+    .service-card:hover .service-image img,
+    .service-card:focus-within .service-image img,
+    .gallery-card:hover img,
+    .environment-grid li:hover img { scale: 1.045; }
+
+    :is(.button:not(:disabled), .carousel-button, .menu-button, .whatsapp):hover {
+      translate: 0 -2px;
+      box-shadow: 0 5px 12px #112b4a26;
+    }
+
+    :is(.button:not(:disabled), .carousel-button, .menu-button, .whatsapp):active { translate: 0 0; }
+    :is(.learn, .button:not(:disabled)):hover svg { translate: 3px 0; }
+  }
+}

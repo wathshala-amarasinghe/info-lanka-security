@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[context.deploy-preview.environment]
+  ENQUIRIES_ENABLED = "false"
+  SEARCH_INDEXING_ENABLED = "false"
+
+[context.branch-deploy.environment]
+  ENQUIRIES_ENABLED = "false"
+  SEARCH_INDEXING_ENABLED = "false"
