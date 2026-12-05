@@ -88,7 +88,7 @@ export default function Home() {
               <div className="partner-track">
                 {[false, true].map((duplicate) => (
                   <ul className={duplicate ? "partner-row partner-repeat" : "partner-row"} aria-hidden={duplicate || undefined} key={String(duplicate)}>
-                    {clients.map(({ name, image }) => <li className="partner-logo" key={name}><Image src={image} alt={duplicate ? "" : name} width={150} height={34} unoptimized /></li>)}
+                    {clients.map(({ name, image, width, height }) => <li className="partner-logo" key={name}><Image src={image} alt={duplicate ? "" : name} width={width} height={height} unoptimized /></li>)}
                   </ul>
                 ))}
               </div>

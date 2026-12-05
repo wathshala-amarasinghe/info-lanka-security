@@ -31,14 +31,14 @@ export const gallery = [
 ] as const;
 
 export const clients = [
-  { name: "Harborline", image: "/images/clients/harborline.svg" },
-  { name: "Avenrock", image: "/images/clients/avenrock.svg" },
-  { name: "Palmcrest", image: "/images/clients/palmcrest.svg" },
-  { name: "Northquay", image: "/images/clients/northquay.svg" },
-  { name: "Bayridge", image: "/images/clients/bayridge.svg" },
-  { name: "Cedarstone", image: "/images/clients/cedarstone.svg" },
-  { name: "Silverport", image: "/images/clients/silverport.svg" },
-  { name: "Eastvale", image: "/images/clients/eastvale.svg" },
+  { name: "Harborline", image: "/images/clients/harborline.svg", width: 130, height: 32 },
+  { name: "Avenrock", image: "/images/clients/avenrock.svg", width: 130, height: 32 },
+  { name: "Palmcrest", image: "/images/clients/palmcrest.svg", width: 130, height: 32 },
+  { name: "Northquay", image: "/images/clients/northquay.svg", width: 130, height: 32 },
+  { name: "Bayridge", image: "/images/clients/bayridge.svg", width: 150, height: 34 },
+  { name: "Cedarstone", image: "/images/clients/cedarstone.svg", width: 150, height: 34 },
+  { name: "Silverport", image: "/images/clients/silverport.svg", width: 150, height: 34 },
+  { name: "Eastvale", image: "/images/clients/eastvale.svg", width: 150, height: 34 },
 ] as const;
 
 export const testimonials = [
