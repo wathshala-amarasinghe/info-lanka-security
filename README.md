@@ -23,9 +23,10 @@ npm run build
 
 ## Deployment
 
-- Deploy the repository root on Netlify. The build command and publish directory are set in [netlify.toml](netlify.toml).
-- Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin. Use it as the primary domain in Netlify and configure its DNS in Cloudflare.
-- To enable enquiries, configure the Turnstile and Resend variables from `.env.example` and set `ENQUIRIES_ENABLED=true` for Production Builds and Functions. Keep private keys in Netlify’s environment settings. Verify inbox delivery after deployment.
-- Set `SEARCH_INDEXING_ENABLED=true` in Production Builds when the public site is ready.
+- Run `npm run preview` to build and test the site locally in the Workers runtime.
+- Connect the repository to Cloudflare Workers Builds. Set the build command to `npm run build:cloudflare` and the deploy command to `npx opennextjs-cloudflare deploy`. For a manual deploy with your build settings loaded locally, run `npm run deploy`.
+- Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin in Workers Builds and in the Worker's runtime variables. Add the matching hostname as a Worker custom domain. Set `SEARCH_INDEXING_ENABLED=true` in the production build when the public site is ready.
+- For live enquiries, set `ENQUIRIES_ENABLED=true` in both build and runtime variables. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in the build and set `TURNSTILE_SECRET_KEY` and `RESEND_API_KEY` as Worker secrets. Set `ENQUIRY_FROM_EMAIL` and `ENQUIRY_TO_EMAIL` as Worker runtime variables. Verify inbox delivery on the live domain.
+- Keep `ENQUIRIES_ENABLED` and `SEARCH_INDEXING_ENABLED` off for preview deployments. Use `.env.example` as a reference for the remaining optional settings.
 
 Sample logos and testimonials appear in local development. The site’s illustrative photos depict fictional people and locations.

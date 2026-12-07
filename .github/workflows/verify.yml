@@ -17,4 +17,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npm run build
+      - run: npm run build:cloudflare
+      - run: npx --no-install opennextjs-cloudflare populateCache local
+      - run: npx --no-install wrangler deploy --dry-run

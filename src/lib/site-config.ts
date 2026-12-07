@@ -16,8 +16,7 @@ export function publicSiteUrl(value = process.env.NEXT_PUBLIC_SITE_URL) {
   }
 }
 
-const productionContext = process.env.NODE_ENV === "production"
-  && (!process.env.CONTEXT || process.env.CONTEXT === "production");
+const productionContext = process.env.NODE_ENV === "production";
 
 export const siteUrl = publicSiteUrl();
 export const publicIndexing = productionContext && Boolean(siteUrl) && process.env.SEARCH_INDEXING_ENABLED === "true";
@@ -39,13 +38,15 @@ export const officeAddress = process.env.NEXT_PUBLIC_OFFICE_ADDRESS?.trim() || c
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim();
 export const whatsappPhone = whatsappNumber && normalizePhone(whatsappNumber.startsWith("+") ? whatsappNumber : `+${whatsappNumber}`);
 
+export const enquirySiteKey = productionContext && siteUrl && process.env.ENQUIRIES_ENABLED === "true"
+  ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
+  : undefined;
+
 export function enquirySettings() {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const sender = confirmedEmail(process.env.ENQUIRY_FROM_EMAIL);
   const recipient = confirmedEmail(process.env.ENQUIRY_TO_EMAIL);
-  if (!productionContext || !siteUrl || process.env.ENQUIRIES_ENABLED !== "true"
-    || !siteKey || !secret || !apiKey || !sender || !recipient) return undefined;
-  return { origin: siteUrl.origin, hostname: siteUrl.hostname, siteKey, secret, apiKey, sender, recipient };
+  if (!siteUrl || !enquirySiteKey || !secret || !apiKey || !sender || !recipient) return undefined;
+  return { origin: siteUrl.origin, hostname: siteUrl.hostname, secret, apiKey, sender, recipient };
 }

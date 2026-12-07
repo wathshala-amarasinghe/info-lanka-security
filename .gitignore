@@ -34,7 +34,9 @@ yarn-error.log*
 .env*
 
 # hosting
-/.netlify/
+/.open-next/
+/.wrangler/
+.dev.vars*
 /.vercel/
 
 # typescript
