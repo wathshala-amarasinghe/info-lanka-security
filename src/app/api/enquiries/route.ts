@@ -32,7 +32,7 @@ export async function POST(request: Request) {
         from: settings.sender,
         to: settings.recipient,
         replyTo: email || undefined,
-        ...quotationEmail(enquiry, services.find(({ id }) => id === service)?.name ?? service),
+        ...quotationEmail(enquiry, services.find(({ id }) => id === service)?.name ?? service, settings.origin),
       }, { idempotencyKey: `quotation/${key}`, signal: AbortSignal.timeout(7000) });
       if (error || !data?.id) throw new Error("Provider did not accept the enquiry");
     },

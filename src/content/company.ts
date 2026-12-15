@@ -1,5 +1,6 @@
 export const company = {
   name: "Info Lanka Security & Investigation (Pvt) Ltd.",
+  logo: "/images/brand/info-lanka-emblem-160.png",
   motto: ["Protecting", "your interest."] as const,
   owner: "Captain Ruwan Botheju",
   established: { date: "2024-03-23", display: "23 March 2024" },

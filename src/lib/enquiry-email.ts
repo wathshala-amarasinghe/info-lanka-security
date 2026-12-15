@@ -1,3 +1,4 @@
+import { company } from "../content/company.ts";
 import type { Enquiry } from "./enquiry.ts";
 
 function escapeHtml(value: string) {
@@ -9,7 +10,7 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-export function quotationEmail(enquiry: Enquiry, serviceName: string) {
+export function quotationEmail(enquiry: Enquiry, serviceName: string, siteOrigin: string) {
   const { fullName, phone, email, location, message } = enquiry;
   const details = [
     ["Name", fullName],
@@ -30,6 +31,7 @@ export function quotationEmail(enquiry: Enquiry, serviceName: string) {
     : `tel:${encodeURIComponent(phone).replace("%2B", "+")}`;
   const contactLabel = email ? "Reply to customer" : "Call customer";
   const requirements = escapeHtml(message).replace(/\r\n?|\n/g, "<br>");
+  const logoUrl = escapeHtml(new URL(company.logo, siteOrigin).href);
 
   return {
     subject: "New website quotation enquiry",
@@ -44,8 +46,15 @@ export function quotationEmail(enquiry: Enquiry, serviceName: string) {
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="max-width:600px;border:1px solid #dce5f1;border-radius:12px">
       <tr><td bgcolor="#00c6ed" height="5" style="font-size:0;line-height:0;border-radius:12px 12px 0 0">&nbsp;</td></tr>
       <tr><td bgcolor="#101a35" style="padding:24px;color:#ffffff">
-        <p style="margin:0;color:#00c6ed;font-size:16px;font-weight:bold;letter-spacing:1px">INFO LANKA</p>
-        <p style="margin:5px 0 19px;color:#c7d9eb;font-size:12px;line-height:17px">Security &amp; Investigation (Pvt) Ltd.</p>
+        <table role="presentation" cellspacing="0" cellpadding="0" style="margin-bottom:19px">
+          <tr>
+            <td valign="middle" style="padding-right:12px"><img src="${logoUrl}" width="48" height="48" alt="" style="display:block;border:0;border-radius:50%"></td>
+            <td valign="middle">
+              <p style="margin:0;color:#00c6ed;font-size:16px;font-weight:bold;letter-spacing:1px">INFO LANKA</p>
+              <p style="margin:5px 0 0;color:#c7d9eb;font-size:12px;line-height:17px">Security &amp; Investigation (Pvt) Ltd.</p>
+            </td>
+          </tr>
+        </table>
         <h1 style="margin:0;color:#ffffff;font-size:26px;line-height:32px">New website quotation enquiry</h1>
       </td></tr>
       <tr><td style="padding:22px 24px 24px;color:#101a35">

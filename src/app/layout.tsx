@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   title: { default: companyName, template: `%s | ${companyName}` },
   description: siteDescription,
   robots: { index: publicIndexing, follow: publicIndexing },
-  icons: { apple: "/images/brand/apple-touch-icon.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

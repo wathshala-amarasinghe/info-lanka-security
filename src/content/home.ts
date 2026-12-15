@@ -1,6 +1,5 @@
 import { company } from "./company.ts";
 
-export const logo = "/images/brand/info-lanka-security-Logo.jpeg";
 export const companyName = company.name;
 
 export const navigation = [

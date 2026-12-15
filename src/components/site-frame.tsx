@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { companyName, logo, navigation, navigationHref } from "@/content/home";
+import { company } from "@/content/company";
+import { companyName, navigation, navigationHref } from "@/content/home";
 import { showDemoContent } from "@/lib/site-config";
 import { MobileNavigation, ServiceNavigation } from "./home-interactions";
 import { SiteMotion } from "./site-motion";
@@ -11,7 +12,7 @@ import { ContactDetails } from "./contact-details";
 function Brand() {
   return (
     <Link className="brand" href="/" aria-label={companyName}>
-      <Image src={logo} alt="" width={58} height={58} className="brand-mark" unoptimized />
+      <Image src={company.logo} alt="" width={58} height={58} className="brand-mark" unoptimized />
       <span className="brand-type"><strong>INFO LANKA</strong><small>SECURITY &amp; INVESTIGATION (PVT) LTD.</small></span>
     </Link>
   );
