@@ -168,6 +168,10 @@ export function ContactForm({ initialService = "", siteKey }: { initialService?:
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!siteKey || submitting.current) return;
+    if (!token) {
+      setNotice({ message: "Complete the verification before sending your enquiry.", success: false });
+      return;
+    }
     const form = event.currentTarget;
     setNotice(null);
     const fields = new FormData(form);
@@ -180,10 +184,6 @@ export function ContactForm({ initialService = "", siteKey }: { initialService?:
       return;
     }
     setErrors({});
-    if (!token) {
-      setNotice({ message: "Complete the verification before sending your enquiry.", success: false });
-      return;
-    }
     submitting.current = true;
     setPending(true);
     try {
@@ -240,7 +240,17 @@ export function ContactForm({ initialService = "", siteKey }: { initialService?:
       </fieldset>
       <div className="trap" aria-hidden="true"><label>Leave this field empty<input name="website" autoComplete="off" tabIndex={-1} /></label></div>
       {hydrated && siteKey && <EnquiryVerification key={verificationCycle} siteKey={siteKey} onToken={setToken} />}
-      <button className="button send" type="submit" disabled={!siteKey || !hydrated || pending}>{pending ? "Sending…" : "Send enquiry"} <ArrowRight aria-hidden="true" /></button>
+      {hydrated && siteKey && !token && (
+        <p className="form-note" id={`${formId}-verification-note`}>Complete the security verification to enable Send enquiry.</p>
+      )}
+      <button
+        className="button send"
+        type="submit"
+        disabled={!siteKey || !hydrated || !token || pending}
+        aria-describedby={hydrated && siteKey && !token ? `${formId}-verification-note` : undefined}
+      >
+        {pending ? "Sending…" : "Send enquiry"} <ArrowRight aria-hidden="true" />
+      </button>
       <div role="status" aria-atomic="true">{notice && <p className={notice.success ? "form-notice success" : "form-notice"}>{notice.message}</p>}</div>
       <p className="form-note">Read how we handle your enquiry in our <Link href="/privacy">privacy information</Link>.</p>
     </form>

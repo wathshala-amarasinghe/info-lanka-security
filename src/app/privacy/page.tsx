@@ -20,7 +20,7 @@ export default function PrivacyPage() {
   const contactAvailable = privacyEmail || contactEmail || officePhone || secondaryPhone || whatsappPhone;
   return (
     <SiteFrame pageId="privacy">
-      <SubpageHero image="/images/subpages/privacy-banner.webp" label="Your information" title="Privacy information" description="How website enquiries are handled." variant="privacy-hero" before={<Breadcrumbs entries={[{ label: "Privacy" }]} />} />
+      <SubpageHero image="/images/subpages/privacy-banner.webp" label="Your information" title="Privacy information" description="How website enquiries are handled." variant="privacy-hero" before={<Breadcrumbs path="/privacy" entries={[{ label: "Privacy" }]} />} />
       <div className="shell privacy-layout">
         <nav className="privacy-contents" aria-labelledby="privacy-contents-title">
           <h2 id="privacy-contents-title">Contents</h2>

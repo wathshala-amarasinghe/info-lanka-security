@@ -26,7 +26,7 @@ const steps = [
 export function servicePage(id: (typeof services)[number]["id"]) {
   const service = getService(id);
   if (!service) throw new Error(`Unknown service configured for ${id}`);
-  const metadata = pageMetadata(`/services/${id}`, service.description, service.name, service.banner || `/images/home/${id}.webp`);
+  const metadata = pageMetadata(`/services/${id}`, service.searchDescription, service.searchTitle, service.banner || `/images/home/${id}.webp`);
 
   return { metadata, Page: function ServicePage() { return <ServiceDetail service={service} />; } };
 }
@@ -40,7 +40,7 @@ function ServiceDetail({ service }: { service: NonNullable<ReturnType<typeof get
 
   return (
     <SiteFrame active="services" pageId={service.id} quotationHref={quoteHref}>
-      <div className="breadcrumb-band"><div className="shell"><Breadcrumbs entries={[{ label: "Services", href: "/services" }, { label: service.name }]} /></div></div>
+      <div className="breadcrumb-band"><div className="shell"><Breadcrumbs path={`/services/${service.id}`} entries={[{ label: "Services", href: "/services" }, { label: service.name }]} /></div></div>
       <SubpageHero image={service.banner || serviceImage} label="Service overview" title={`${guarding ? "Static guarding" : service.name}.`} accent={service.headline} description={guarding ? "A visible security presence tailored to your premises." : service.description} variant={guarding ? "guarding-hero" : "service-option-hero"}>
         <div className="hero-actions">
           <a className="button" href={quoteHref}>Request a Quotation <ArrowRight aria-hidden="true" /></a>

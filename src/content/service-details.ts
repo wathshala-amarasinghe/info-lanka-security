@@ -5,6 +5,8 @@ type Detail = readonly [title: string, text: string];
 type Setting = "offices" | "warehouses" | "apartments" | "retail" | "construction" | "residences";
 
 type ServiceDetails = {
+  searchTitle: string;
+  searchDescription: string;
   headline: string;
   overviewTitle: string;
   benefits: readonly Detail[];
@@ -17,6 +19,8 @@ type ServiceDetails = {
 
 const serviceDetails = {
   "static-guarding": {
+    searchTitle: "Static Guarding Services in Sri Lanka",
+    searchDescription: "Arrange on-site security guards for offices, warehouses or private premises. Discuss access control, visitor checks, patrols and coverage hours with Info Lanka.",
     headline: "A reassuring presence.",
     overviewTitle: "Protection starts at your entrance.",
     benefits: [
@@ -36,6 +40,8 @@ const serviceDetails = {
     supportingImage: "/images/home/team.webp",
   },
   "commercial-security": {
+    searchTitle: "Commercial Security in Sri Lanka",
+    searchDescription: "Plan security coverage for offices, shops, warehouses or other business premises. Discuss reception, deliveries, patrols and reporting with Info Lanka.",
     headline: "Support for your working day.",
     overviewTitle: "Security that fits your premises.",
     benefits: [
@@ -53,6 +59,8 @@ const serviceDetails = {
     settings: ["offices", "warehouses", "retail", "construction"],
   },
   "residential-security": {
+    searchTitle: "Residential Security in Sri Lanka",
+    searchDescription: "Discuss security arrangements for homes, apartments and residential developments, including visitor check-in, shared entrances and coverage hours.",
     headline: "Support close to home.",
     overviewTitle: "A plan for residents and visitors.",
     benefits: [
@@ -70,6 +78,8 @@ const serviceDetails = {
     settings: ["apartments", "residences"],
   },
   investigation: {
+    searchTitle: "Investigation Services in Sri Lanka",
+    searchDescription: "Discuss a business or personal investigation with Info Lanka. Agree on the scope, what information can be shared and how findings will be communicated.",
     headline: "Clarity starts with the facts.",
     overviewTitle: "Define the question before work begins.",
     benefits: [
@@ -87,6 +97,8 @@ const serviceDetails = {
     settings: ["offices", "retail"],
   },
   "security-consultancy": {
+    searchTitle: "Security Consultancy in Sri Lanka",
+    searchDescription: "Review your premises, access procedures and security priorities with Info Lanka. Discuss practical recommendations that fit your site and resources.",
     headline: "Plan protection with purpose.",
     overviewTitle: "Start with how your site actually works.",
     benefits: [
@@ -104,6 +116,8 @@ const serviceDetails = {
     settings: ["offices", "warehouses", "apartments", "retail"],
   },
   "special-assignments": {
+    searchTitle: "Security for Special Assignments",
+    searchDescription: "Need security support for a specific venue or assignment? Share the location, schedule, access arrangements and staffing needs to discuss a quotation.",
     headline: "Support for a specific brief.",
     overviewTitle: "Start with the needs of the assignment.",
     benefits: [

@@ -63,24 +63,26 @@
   background: #0c1734;
 }
 .location-map-heading { display: flex; align-items: center; gap: 9px; padding: 11px 14px; }
-.location-map-heading svg { width: 19px; flex: none; color: var(--cyan); }
+.location-map-heading svg { width: 19px; flex: none; color: #ff6467; }
 .location-map-heading h3 { font-size: 15px; font-weight: 760; }
-.location-map iframe {
-  display: block;
+.location-map-canvas {
   width: 100%;
   height: clamp(220px, 22vw, 295px);
-  border: 0;
   background: #e8f0f8;
+  isolation: isolate;
 }
+.location-map-pin { color: #dc2626; filter: drop-shadow(0 1px 2px #101a3566); }
+.location-map-fallback { padding: 16px; color: var(--navy); }
+.location-map-footer { padding: 4px 14px 9px; }
 .location-map-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 42px;
-  margin: 2px 14px;
+  min-height: 36px;
   color: #83e6ff;
   font-weight: 700;
 }
+.home-contact .contact-copy .location-map-note { margin: 0; color: #c9d7ed; font-size: 12px; }
 .location-map-link svg, .footer-action svg { width: 16px; height: auto; flex: none; }
 
 .contact-details { display: grid; gap: 9px; }

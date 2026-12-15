@@ -2,17 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Eye, Shield, ShieldCheck, Target } from "lucide-react";
 import { company, companyPurpose } from "@/content/company";
-import { clients, companyName, gallery, services, testimonials } from "@/content/home";
+import { clients, gallery, services, testimonials } from "@/content/home";
 import { Carousel, Finder, QuotationSelectionProvider, WhatsApp } from "@/components/home-interactions";
 import { ServiceCard } from "@/components/service-card";
 import { SiteFrame } from "@/components/site-frame";
 import { LocationMap } from "@/components/location-map";
 import { ContactDetails } from "@/components/contact-details";
 import { Quotation } from "@/components/quotation";
+import { HomeStructuredData } from "@/components/structured-data";
 import { showDemoContent, whatsappPhone } from "@/lib/site-config";
 import { pageMetadata, siteDescription } from "@/lib/site-metadata";
 
-export const metadata = { ...pageMetadata("/", siteDescription), title: { absolute: companyName } };
+export const metadata = pageMetadata("/", siteDescription, "Security Company in Sri Lanka");
 
 const purposeCards = [
   { title: "Vision", icon: Eye, description: companyPurpose.vision },
@@ -27,6 +28,7 @@ function SectionTitle({ label, title }: { label: string; title: string }) {
 export default function Home() {
   return (
     <SiteFrame active="home" quotationHref="#quotation">
+      <HomeStructuredData />
       <QuotationSelectionProvider>
         <section className="hero" aria-labelledby="hero-title">
           <Image className="hero-image" src="/images/home/hero.webp" alt="" fill sizes="100vw" preload />
@@ -34,7 +36,7 @@ export default function Home() {
           <div className="shell hero-inner">
             <div className="hero-symbol"><Shield aria-hidden="true" /><span>Security &amp; investigation</span></div>
             <h1 id="hero-title">{company.motto[0]}<br /><span>{company.motto[1]}</span></h1>
-            <p>Guarding, investigation and security consultancy<br className="hero-break" /> based in Veyangoda, Sri Lanka.</p>
+            <p>Security guarding, investigations and consultancy<br className="hero-break" /> from our office in Veyangoda, Sri Lanka.</p>
             <div className="hero-actions">
               <a className="button" href="#quotation">Get a Quotation <ArrowRight aria-hidden="true" /></a>
               <a className="button button-outline" href="#services">Explore Services <ArrowRight /></a>

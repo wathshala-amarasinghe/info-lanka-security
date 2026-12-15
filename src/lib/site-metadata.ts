@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { companyName, services } from "@/content/home";
 import { publicIndexing, siteUrl } from "./site-config";
 
-export const siteDescription = "Info Lanka provides guarding, investigation, security consultancy and safety training from its office in Veyangoda, Sri Lanka.";
+export const siteBrand = "Info Lanka Security";
+export const siteDescription = "Info Lanka Security provides on-site guarding, investigations and security consultancy from Veyangoda, Sri Lanka. Request a quotation.";
 export const publicPages = ["/", "/services", ...services.map(({ id }) => `/services/${id}`), "/privacy"];
 export const notFoundMetadata: Metadata = {
   title: { absolute: `Page not found | ${companyName}` },
@@ -10,10 +11,11 @@ export const notFoundMetadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export function pageMetadata(path: string, description: string, title = companyName, image = "/images/home/hero.webp"): Metadata {
+export function pageMetadata(path: string, description: string, pageTitle: string, image = "/images/home/hero.webp"): Metadata {
+  const title = `${pageTitle} | Info Lanka`;
   const canonical = publicIndexing && siteUrl ? new URL(path, siteUrl) : undefined;
   const socialImage = canonical && new URL(image, canonical);
-  const social = socialImage ? { openGraph: { title, description, url: canonical, siteName: companyName, locale: "en_LK", type: "website" as const, images: [socialImage] },
+  const social = socialImage ? { openGraph: { title, description, url: canonical, siteName: siteBrand, locale: "en_LK", type: "website" as const, images: [socialImage] },
     twitter: { card: "summary_large_image" as const, title, description, images: [socialImage] } } : {};
-  return { title, description, alternates: canonical ? { canonical } : undefined, ...social };
+  return { title: { absolute: title }, description, alternates: canonical ? { canonical } : undefined, ...social };
 }
