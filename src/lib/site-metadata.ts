@@ -3,7 +3,7 @@ import { companyName, services } from "@/content/home";
 import { publicIndexing, siteUrl } from "./site-config";
 
 export const siteBrand = "Info Lanka Security";
-export const siteDescription = "Info Lanka Security provides on-site guarding, investigations and security consultancy from Veyangoda, Sri Lanka. Request a quotation.";
+export const siteDescription = "Based in Veyangoda, Info Lanka Security provides on-site guarding, investigations and security consultancy across all 25 districts of Sri Lanka.";
 export const publicPages = ["/", "/services", ...services.map(({ id }) => `/services/${id}`), "/privacy"];
 export const notFoundMetadata: Metadata = {
   title: { absolute: `Page not found | ${companyName}` },

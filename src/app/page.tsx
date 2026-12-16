@@ -36,7 +36,7 @@ export default function Home() {
           <div className="shell hero-inner">
             <div className="hero-symbol"><Shield aria-hidden="true" /><span>Security &amp; investigation</span></div>
             <h1 id="hero-title">{company.motto[0]}<br /><span>{company.motto[1]}</span></h1>
-            <p>Security guarding, investigations and consultancy<br className="hero-break" /> from our office in Veyangoda, Sri Lanka.</p>
+            <p>On-site guarding, investigations and consultancy<br className="hero-break" /> across all 25 districts of Sri Lanka.</p>
             <div className="hero-actions">
               <a className="button" href="#quotation">Get a Quotation <ArrowRight aria-hidden="true" /></a>
               <a className="button button-outline" href="#services">Explore Services <ArrowRight /></a>

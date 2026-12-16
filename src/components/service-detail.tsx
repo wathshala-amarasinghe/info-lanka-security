@@ -89,7 +89,7 @@ function ServiceDetail({ service }: { service: NonNullable<ReturnType<typeof get
         <div className="shell contact-inner">
           <div className="contact-copy">
             <h2 className="accent-heading">Tell us what needs protecting.</h2>
-            <p>Share a few details about your site and security requirements so we can discuss a suitable service proposal.</p>
+            <p>We serve clients across Sri Lanka. Share your location and requirements so we can discuss a suitable proposal.</p>
           </div>
           <Quotation initialService={service.id} />
         </div>

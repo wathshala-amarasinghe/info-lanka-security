@@ -33,6 +33,7 @@ export function HomeStructuredData() {
         telephone: officePhone,
         email: contactEmail,
         foundingDate: company.established.date,
+        areaServed: { "@type": "Country", name: "Sri Lanka" },
         address: {
           "@type": "PostalAddress",
           streetAddress: officeAddress,

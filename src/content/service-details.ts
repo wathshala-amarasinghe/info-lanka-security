@@ -19,8 +19,8 @@ type ServiceDetails = {
 
 const serviceDetails = {
   "static-guarding": {
-    searchTitle: "Static Guarding Services in Sri Lanka",
-    searchDescription: "Arrange on-site security guards for offices, warehouses or private premises. Discuss access control, visitor checks, patrols and coverage hours with Info Lanka.",
+    searchTitle: "Security Guard Services in Sri Lanka",
+    searchDescription: "Request static guarding for offices, warehouses or private premises in Sri Lanka. Discuss access control, visitor checks, patrols and coverage hours.",
     headline: "A reassuring presence.",
     overviewTitle: "Protection starts at your entrance.",
     benefits: [
@@ -40,8 +40,8 @@ const serviceDetails = {
     supportingImage: "/images/home/team.webp",
   },
   "commercial-security": {
-    searchTitle: "Commercial Security in Sri Lanka",
-    searchDescription: "Plan security coverage for offices, shops, warehouses or other business premises. Discuss reception, deliveries, patrols and reporting with Info Lanka.",
+    searchTitle: "Commercial Security Services in Sri Lanka",
+    searchDescription: "Discuss security coverage for offices, shops and warehouses across Sri Lanka, including reception, deliveries, premises checks and incident reporting.",
     headline: "Support for your working day.",
     overviewTitle: "Security that fits your premises.",
     benefits: [
@@ -59,8 +59,8 @@ const serviceDetails = {
     settings: ["offices", "warehouses", "retail", "construction"],
   },
   "residential-security": {
-    searchTitle: "Residential Security in Sri Lanka",
-    searchDescription: "Discuss security arrangements for homes, apartments and residential developments, including visitor check-in, shared entrances and coverage hours.",
+    searchTitle: "Residential Security Services in Sri Lanka",
+    searchDescription: "Plan security for private homes and apartment complexes in Sri Lanka. Discuss visitor check-in, shared entrances, deliveries and coverage hours.",
     headline: "Support close to home.",
     overviewTitle: "A plan for residents and visitors.",
     benefits: [
@@ -79,7 +79,7 @@ const serviceDetails = {
   },
   investigation: {
     searchTitle: "Investigation Services in Sri Lanka",
-    searchDescription: "Discuss a business or personal investigation with Info Lanka. Agree on the scope, what information can be shared and how findings will be communicated.",
+    searchDescription: "Discuss a business or personal investigation in Sri Lanka with Info Lanka. Agree on the scope, how to share information and how findings will be reported.",
     headline: "Clarity starts with the facts.",
     overviewTitle: "Define the question before work begins.",
     benefits: [
@@ -98,7 +98,7 @@ const serviceDetails = {
   },
   "security-consultancy": {
     searchTitle: "Security Consultancy in Sri Lanka",
-    searchDescription: "Review your premises, access procedures and security priorities with Info Lanka. Discuss practical recommendations that fit your site and resources.",
+    searchDescription: "Request a security site review in Sri Lanka. Discuss access procedures, risk priorities and recommendations suited to your premises and resources.",
     headline: "Plan protection with purpose.",
     overviewTitle: "Start with how your site actually works.",
     benefits: [
@@ -116,8 +116,8 @@ const serviceDetails = {
     settings: ["offices", "warehouses", "apartments", "retail"],
   },
   "special-assignments": {
-    searchTitle: "Security for Special Assignments",
-    searchDescription: "Need security support for a specific venue or assignment? Share the location, schedule, access arrangements and staffing needs to discuss a quotation.",
+    searchTitle: "Special Assignment Security in Sri Lanka",
+    searchDescription: "Discuss security support for a venue or special assignment in Sri Lanka. Share the location, schedule and access needs to request a quotation.",
     headline: "Support for a specific brief.",
     overviewTitle: "Start with the needs of the assignment.",
     benefits: [

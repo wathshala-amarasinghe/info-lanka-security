@@ -9,13 +9,13 @@ import { Breadcrumbs, SubpageHero } from "@/components/subpage-hero";
 import { pageMetadata } from "@/lib/site-metadata";
 import { enquirySiteKey } from "@/lib/site-config";
 
-export const metadata: Metadata = pageMetadata("/services", "Compare static guarding, commercial and residential security, investigation services and security consultancy. Find the right service for your site.", "Security Services in Sri Lanka");
+export const metadata: Metadata = pageMetadata("/services", "Explore static guarding, commercial and residential security, investigations and security consultancy across all 25 districts of Sri Lanka.", "Security Services in Sri Lanka");
 
 export default function ServicesPage() {
   return (
     <SiteFrame active="services" pageId="services">
       <div className="breadcrumb-band"><div className="shell"><Breadcrumbs path="/services" entries={[{ label: "Services" }]} /></div></div>
-      <SubpageHero image="/images/home/hero.webp" label="Service options" title="Security services." accent="Fit to your site." description="Explore options for your people, property and business.">
+      <SubpageHero image="/images/home/hero.webp" label="Service options" title="Security services." accent="Fit to your site." description="Explore security services for your people, property and business across all 25 districts of Sri Lanka.">
         <div className="hero-actions"><Link className="button" href="/#quotation">{enquirySiteKey ? "Request a Quotation" : "Contact us"} <ArrowRight aria-hidden="true" /></Link></div>
       </SubpageHero>
       <section className="services-directory">
